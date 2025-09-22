@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        display: grid;
+        place-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+       
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        width: 1500px;
+        height: 850px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .heading {
+        display: flex;
+        flex-direction: row;
+        gap: 1500px;
+        align-items: start;
+        justify-content: start;
+        background-color: rgb(45, 115, 173);
+        height: 60px;
+        width: 2500px;
+      }
+
+      .heading img {
+        width: 250px;
+        height: 50px;
+      }
+      .leftcontainer {
+        display: flex;
+        flex-direction: column;
+
+        background-color: rgb(250, 250, 250);
+        width: 220px;
+        height: 800px;
+        margin-left: 15px;
+      }
+      .option {
+        display: flex;
+        flex-direction: row;
+      }
+      .leftcontainer img {
+        width: 50px;
+      }
+      .scndheading {
+        display: flex;
+        flex-direction: row;
+        gap: 800px;
+      }
+      .before {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        position: relative;
+      }
+      .together {
+        display: flex;
+        flex-direction: row;
+        gap: 50px;
+      }
+      .timetable {
+        background-color: rgba(99, 206, 255, 0.227);
+        height: 20px;
+        padding: 10px;
+        margin: 0;
+        margin-top: 5px;
+      }
+      .gridcontainer {
+        display: grid;
+        width: 1500px;
+        height: 850px;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(12, 1fr);
+        position: absolute;
+        margin-left: 310px;
+        margin-top: 230px;
+        gap: 10px;
+      }
+      .box1 {
+        background-color: rgba(137, 43, 226, 0.527);
+        grid-row: 1/3;
+        grid-column: 1/4;
+        text-align: center;
+        
+      }
+      .box2 {
+        background-color: rgba(255, 140, 106, 0.229);
+        grid-row: 1/5;
+        grid-column: 4/7;
+          text-align: center;
+      }
+      .box3 {
+        background-color: rgba(255, 125, 25, 0.436);
+        grid-row: 1/3;
+        grid-column: 7/10;
+          text-align: center;
+      }
+      .box4 {
+        background-color: rgba(255, 125, 25, 0.436);
+        grid-row: 3/7;
+        grid-column: 1/4;
+          text-align: center;
+      }
+      .box5 {
+        background-color: rgba(137, 43, 226, 0.527);
+        grid-row: 5/7;
+        grid-column: 4/7;
+          text-align: center;
+      }
+      .box6 {
+        background-color: rgba(60, 226, 255, 0.167);
+        grid-row: 3/7;
+        grid-column: 7/10;
+          text-align: center;
+      }
+      .box7 {
+        background-color: rgba(137, 43, 226, 0.527);
+        grid-row: 7/11;
+        grid-column: 1/4;
+          text-align: center;
+      }
+      .box8 {
+        background-color: rgba(60, 226, 255, 0.167);
+        grid-row: 7/9;
+        grid-column: 4/8;
+          text-align: center;
+      }
+      .box9 {
+        background-color: rgba(60, 226, 255, 0.755);
+        grid-row: 7/9;
+        grid-column: 8/10;
+          text-align: center;
+      }
+      .box10 {
+        background-color: rgba(88, 88, 88, 0.427);
+        grid-row: 9/11;
+        grid-column: 4/7;
+          text-align: center;
+      }
+      .box11 {
+        background-color: rgba(60, 226, 255, 0.167);
+        grid-row: 9/11;
+        grid-column: 7/10;
+          text-align: center;
+      }
+      .box12 {
+        background-color: rgba(60, 226, 255, 0.167);
+        grid-row: 1/3;
+        grid-column: 11/12;
+        padding-left: 100px;
+        width: 80px;
+          text-align: center;
+      }
+      .box13 {
+        background-color: rgba(60, 226, 255, 0.167);
+        grid-row: 3/11;
+        grid-column: 11/25;
+          text-align: center;
+      }
+    
+      .data {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        margin-left: 260px;
+        margin-top: 240px;
+        gap: 80px;
+        font-size: 17px;
+      }
+      .time {
+        display: flex;
+        flex-direction: row;
+        position: absolute;
+        margin-top: 170px;
+        margin-left: 320px;
+        gap: 63px;
+        font-size: 16px;
+        padding: 0;
+        width: 2000px;
+      }
+      .afternoon{
+        margin-left: -55px;
+        display: flex;
+        flex-direction: row;
+        gap: 60px;
+      }
+      .teacher{
+        margin-top: -10px;
+      }
+      .img23{
+        margin-left: 300px;
+      }
+      h1{
+        position: absolute;
+        margin-left: 900px;
+        margin-top: 50px;
+        font-size: 50px;
+      }
+      .education{
+        display: flex;
+        flex-direction: row;
+        background-color: rgb(92, 125, 144);
+        width: 220px;
+        color: white;
+        word-spacing: 40px;
+      }
+      .option:hover{
+        background-color: rgba(97, 97, 97, 0.322);
+      }
+      h2{
+        font-weight: 100;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="heading">
+        <img
+          style="width: 100px"
+          src="nazhalo.png"
+          alt=""
+        />
+        <div class="img23">
+          <img src="ali.png" alt="" />
+          
+        </div>
+      </div>
+      <div class="before">
+        <div class="leftcontainer">
+          <div class="option">
+            <img src="zvezda.png" alt="" />
+            <p>Home</p>
+          </div>
+          <div class="option">
+            <img src="cobwenie.png" alt="" />
+            <p>Notifications</p>
+          </div>
+          <div class="option">
+            <img src="home.png" alt="" />
+            <p>Web page</p>
+          </div>
+          <div class="option">
+            <img src="kitap2.png" alt="" />
+            <p>Class register</p>
+          </div>
+          <div class="option">
+            <img src="baga.png" alt="" />
+            <p>Grades</p>
+          </div>
+          <div class="option">
+            <img src="nout.png" alt="" />
+            <p>Curriculum</p>
+          </div>
+          <div class="option">
+            <img src="boi.png" alt="" />
+            <p>Results</p>
+          </div>
+          <div class="option">
+            <div class="education">
+            <img src="kitap.png" alt="" />
+            <p><b>Education ></b></p>
+            </div>
+          </div>
+          <div class="option">
+            <img src="kizil.png" alt="" />
+            <p>Communication ></p>
+          </div>
+        </div>
+        <div class="scndheading">
+          <div class="together">
+            <p class="timetable"><b>MY TIMETABLE</b></p>
+            <p>CLASSES</p>
+          </div>
+          <p>   TODAY  </p>
+        </div>
+        <h1>2F-1 ДТ</h1>
+      </div>
+
+      <div class="gridcontainer">
+        <div class="box1">
+            <h2 style="margin-top: 50px;">KM2. OH 2.1-2.3.Math</h2>
+            <p style="margin-top: 30px;">Нуртилеу Шабден</p>
+        </div>
+        <div class="box2">
+            <h2 style="margin-top: 90px;">ЖММ1. Дене касиеттерін дамыту жене жетілдіру</h2>
+            <p  style="margin-top: 100px;" >Тилентаев Канат</p>
+        </div>
+        <div class="box3">
+            <h2 style="margin-top: 50px;">KM1. OH1.1-1.3. Кат</h2>
+            <p style="margin-top: 30px;">Саулебекова Данагуль</p>
+        </div>
+        <div class="box4">
+             <h2 style="margin-top: 100px;">KM1. OH1.1-1.3. Кат</h2>
+            <p style="margin-top: 120px;">Саулебекова Данагуль</p>
+        </div>
+        <div class="box5">
+             <h2 style="margin-top: 50px;">KM2. OH 2.1-2.3.Math</h2>
+            <p style="margin-top: 30px;">Нуртилеу Шабден</p>
+        </div>
+        <div class="box6">
+              <h2 style="margin-top: 100px;">KM3.OH 3.1-3.3. Web-
+багдарламалау</h2>
+            <p style="margin-top: 90px;">Тажібаева Жансая</p>
+        </div>
+        <div class="box7">
+            <h2 style="margin-top: 100px;">KM2. OH 2.1-2.3.Math</h2>
+            <p style="margin-top: 120px;">Нуртилеу Шабден</p>
+        </div>
+        <div class="box8">
+            <h2 style="margin-top: 50px;">KM3.OH 3.1-3.3. Web-
+багдарламалау</h2>
+            <p style="margin-top: 30px;">Тажібаева Жансая</p>
+        </div>
+        <div class="box9">
+             <h2 style="margin-top: 50px;">TC</h2>
+            <p style="margin-top: 30px;">Куттыкожа Мунира</p>
+        </div>
+        <div class="box10">
+             <h2 >КМ 1.ОH 1.4. Іскерлік максатта екінші шетел тілін колдану</h2>
+            <p style="margin-top: -10px;">Аккая Эмре</p>
+        </div>
+        <div class="box11">
+             <h2 style="margin-top: 30px;">KM3.OH 3.1-3.3. Web-
+багдарламалау</h2>
+            <p >Тажібаева Жансая</p>
+        </div>
+        <div class="box12"> <h2 style="margin-left: -100px;">KM3.OH 3.1-3.3. Web-
+багдарламалау</h2>
+            <p class="teacher" style="margin-left: -100px;">Тажібаева Жансая</p></div>
+        <div class="box13">
+            <h2 style="margin-top: 200px;">KM3.OH 3.1-3.3. Web-
+багдарламалау</h2>
+            <p style="margin-top: 300px;">Тажібаева Жансая</p>
+        </div>
+       
+      </div>
+      <div class="data">
+        <p>Mo<br /><small>15/09</small></p>
+        <p>Tu<br /><small>16/09</small></p>
+        <p>We<br /><small>17/09</small></p>
+        <p>Th<br /><small>18/09</small></p>
+        <p>Fr<br /><small>10/09</small></p>
+      </div>
+      <div class="time">
+        <p>
+          <b><span style="margin-left: 32px">1</span></b
+          ><br /><small>8:30am - 9:15am</small>
+        </p>
+
+        <p>
+          <b><span style="margin-left: 32px">2</span></b
+          ><br /><small>9:20am - 10:05am</small>
+        </p>
+        <p>
+          <b><span style="margin-left: 32px">3</span></b
+          ><br /><small>10:15am - 11:00am</small>
+        </p>
+        <p>
+          <b><span style="margin-left: 32px">4</span></b
+          ><br /><small>11:05am - 11:50am</small>
+        </p>
+        <p>
+          <b><span style="margin-left: 32px">5</span></b
+          ><br /><small>11:55am - 12:40pm</small>
+        </p>
+        <p>
+          <b><span style="margin-left: 32px">5</span></b
+          ><br /><small>12:45pm - 1:30pm</small>
+        </p>
+       <div class="afternoon">
+        <p>
+          <b><span style="margin-left: 32px">6</span></b
+          ><br /><small>1:35pm - 2:20pm</small>
+        </p>
+        <p>
+          <b><span style="margin-left: 32px">7</span></b
+          ><br /><small>2:25pm - 3:10pm</small>
+        </p>
+        <p>
+          <b><span style="margin-left: 32px">8</span></b
+          ><br /><small>3:20pm - 4:05pm</small>
+          </p>
+        </p>
+        <p>
+          <b><span style="margin-left: 32px">9</span></b
+          ><br /><small>4:10pm - 4:55pm</small>
+          </p>
+        </p>
+        <p >
+          <b><span style="margin-left: 32px">8</span></b
+          ><br /><small>5:00pm - 5:45pm</small>
+          </p>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
